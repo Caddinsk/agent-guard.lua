@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#050507"/><stop offset="100%" stop-color="#07121C"/></linearGradient>
+    <radialGradient id="g" cx="80%" cy="25%" r="50%"><stop offset="0%" stop-color="#00D4FF" stop-opacity="0.22"/><stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/></radialGradient>
+    <pattern id="d" width="36" height="36" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="1.7" height="1.7" fill="#1C1C24"/></pattern>
+  </defs>
+  <rect width="1200" height="290" rx="18" fill="url(#bg)"/><rect width="1200" height="290" rx="18" fill="url(#d)"/><rect width="1200" height="290" rx="18" fill="url(#g)"/>
+  <rect x="1" y="1" width="1198" height="288" rx="17" fill="none" stroke="#22222C" stroke-width="1.5"/>
+  <rect x="945" y="64" width="3" height="3" fill="#00D4FF"><animate attributeName="opacity" values="0.1;0.9;0.1" dur="2.7s" repeatCount="indefinite"/></rect>
+  <rect x="1080" y="192" width="2.5" height="2.5" fill="#2DD4BF"><animate attributeName="opacity" values="0.06;0.8;0.06" dur="3.4s" begin="0.7s" repeatCount="indefinite"/></rect>
+  <g transform="translate(76, 82)">
+    <rect width="124" height="124" rx="28" fill="#0D0E14" stroke="#2E3F50" stroke-width="2"/>
+    <path d="M62 24 L94 38 V62 C94 82 78 96 62 102 C46 96 30 82 30 62 V38 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M48 62 L58 72 L78 52" fill="none" stroke="#00D4FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="236" y="138" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-1">agent-guard.lua.</text>
+  <text x="238" y="176" fill="#9A9AA8" font-family="'Segoe UI', sans-serif" font-size="20">Microsecond Prompt Injection, PII Redaction &amp; JSON Guardrails in Pure Lua.</text>
+  <g transform="translate(238, 200)">
+    <rect width="128" height="28" rx="14" fill="#FFFFFF"/><text x="64" y="19" text-anchor="middle" fill="#050507" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700">LuaJIT / OpenResty</text>
+    <rect x="140" width="144" height="28" rx="14" fill="#111117" stroke="#282834"/><text x="212" y="19" text-anchor="middle" fill="#00D4FF" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="600">Prompt Security</text>
+    <rect x="296" width="142" height="28" rx="14" fill="#111117" stroke="#282834"/><text x="367" y="19" text-anchor="middle" fill="#E4E4EC" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="600">PII &amp; Key Redactor</text>
+  </g>
+</svg>

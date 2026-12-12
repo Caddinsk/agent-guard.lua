@@ -1,22 +1,28 @@
-# agent-guard.lua
-
-<p>
-  <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%2B%20%2F%20LuaJIT%20%2F%20OpenResty-00D4FF?style=flat-square&logo=lua&logoColor=white" />
-  <img alt="AI Security" src="https://img.shields.io/badge/AI-Prompt%20Security%20%26%20Guardrails-2DD4BF?style=flat-square" />
-  <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-Zero-FFFFFF?style=flat-square" />
-  <img alt="License" src="https://img.shields.io/badge/License-MIT-0D0D12?style=flat-square" />
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="agent-guard.lua Banner" />
 </p>
 
-> 🇺🇸 **Microsecond-fast Prompt Injection, PII Redaction & Structured JSON Guardrail Engine** in pure Lua — built for **OpenResty / Nginx AI Gateways, Kong plugins, Neovim AI plugins, and LuaJIT agents** with zero external dependencies.  
-> 🇧🇷 **Motor ultrarrápido de Guardrails de IA (Prompt Injection, Redação de PII/Segredos e Extração de JSON)** em Lua puro — ideal para **OpenResty / Nginx, API Gateways, plugins Neovim e agentes LuaJIT** rodando em microssegundos.
+<p align="center">
+  <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Caddinsk/agent-guard.lua/ci.yml?style=for-the-badge&label=Lua%20CI&labelColor=0D0D12" />
+  <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%2B%20%2F%20LuaJIT-00D4FF?style=for-the-badge&labelColor=0D0D12" />
+  <img alt="Zero Deps" src="https://img.shields.io/badge/Dependencies-Zero-2DD4BF?style=for-the-badge&labelColor=0D0D12" />
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-FFFFFF?style=for-the-badge&labelColor=0D0D12" />
+</p>
 
-## Features
-- **Prompt Injection & Jailbreak Scoring (`guard.inspect`):** Detects override attempts, system prompt leaks, delimiter escapes, and shell exfiltration with configurable risk thresholds (`0–100`).
-- **Secret & PII Redaction (`guard.redact`):** Masks OpenAI/GitHub/AWS keys, emails, and Brazilian CPFs before prompts reach external LLMs.
-- **LLM Output JSON Extractor (`guard.extract_json`):** Cleanly extracts `{...}` or `[...]` from markdown-fenced or prose-wrapped LLM responses.
-- **Token Budget Estimator (`guard.estimate_tokens`):** Fast zero-allocation token estimation at the edge.
+> 🇺🇸 **Microsecond-fast Prompt Injection, PII Redaction & Structured JSON Guardrail Engine** in pure Lua — built for **OpenResty / Nginx AI Gateways, Kong plugins, Neovim AI plugins, and LuaJIT agents**.  
+> 🇧🇷 **Motor ultrarrápido de Guardrails de IA (Prompt Injection, Redação de PII/Segredos e Extração de JSON)** em Lua puro — ideal para **OpenResty / Nginx, API Gateways e agentes LuaJIT**.
 
-## Usage
+### Pipeline
+
+```mermaid
+flowchart LR
+  Prompt["Incoming Prompt"] --> Inspect["guard.inspect() · Risk Score 0-100"]
+  Inspect -->|Blocked| Reject["Reject Injection / Jailbreak"]
+  Inspect -->|Allowed| Redact["guard.redact() · Mask API Keys, Email, CPF"]
+  Redact --> LLM["LLM Provider"] --> Parse["guard.extract_json()"]
+```
+
+### Usage
 
 ```lua
 local guard = require("guard")
@@ -26,14 +32,14 @@ if not check.allowed then
   print("Blocked! Risk:", check.risk_score, table.concat(check.matches, ", "))
 end
 
-local safe_prompt, redacted = guard.redact("Email me at dev@site.com using sk-1234567890abcdefghijklmnop")
-local json_payload = guard.extract_json("Here is your JSON:\n```json\n{\"ok\":true}\n```")
+local safe_prompt, redacted = guard.redact("Email dev@site.com key sk-1234567890abcdefghijklmnop")
+local json_payload = guard.extract_json("Response:\n```json\n{\"ok\":true}\n```")
 ```
 
-## Tests
+### Tests
 ```bash
 lua tests/run_tests.lua
 ```
 
-## License
-MIT — Copyright (c) 2026 Caddinsk.
+---
+MIT License — Copyright (c) 2026 Caddinsk.
